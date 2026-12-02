@@ -7,6 +7,7 @@ import { Image } from 'astro:assets';
 import DemoLayout from '../../layouts/DemoLayout.astro';
 import fontBricolage from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2?url';
 import fontInter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import fontFrauncesItalic from '@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2?url';
 import Leaf from './components/Leaf.astro';
 import Icon from './components/Icon.astro';
 import Nav from './components/Nav.astro';
@@ -107,6 +108,7 @@ const jsonLd = {
 >
 	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontBricolage} crossorigin />
 	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontInter} crossorigin />
+	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontFrauncesItalic} crossorigin />
 	<script slot='head' type='application/ld+json' set:html={JSON.stringify(jsonLd)} />
 
 	<Nav cartaHref={carta} homeHref={base} />

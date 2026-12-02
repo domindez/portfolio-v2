@@ -9,6 +9,9 @@ import { Image } from 'astro:assets';
 import DemoLayout from '../../layouts/DemoLayout.astro';
 import fontCinzel from '@fontsource-variable/cinzel/files/cinzel-latin-wght-normal.woff2?url';
 import fontManrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import fontCormorant from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2?url';
+import fontCormorantItalic from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2?url';
+import fontCormorantItalic500 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2?url';
 import Icon from './components/Icon.astro';
 import { venues, events, weekDays, eventTypes, venueShort, cocktails, marquee, info } from './data/info';
 import { venuePhotos } from './data/photos';
@@ -115,6 +118,9 @@ const nextDate = (d: number) => {
 >
 	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontCinzel} crossorigin />
 	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontManrope} crossorigin />
+	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontCormorant} crossorigin />
+	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontCormorantItalic} crossorigin />
+	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontCormorantItalic500} crossorigin />
 	<script slot='head' type='application/ld+json' set:html={JSON.stringify(jsonLd)} />
 	<script slot='head' is:inline>
 		document.documentElement.classList.add('sp-js');

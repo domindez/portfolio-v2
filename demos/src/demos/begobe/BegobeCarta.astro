@@ -10,6 +10,8 @@ import './begobe-carta.css';
 import { Image } from 'astro:assets';
 import DemoLayout from '../../layouts/DemoLayout.astro';
 import fontInstrument from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import fontInstrumentItalic from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+import fontShantell from '@fontsource-variable/shantell-sans/files/shantell-sans-latin-wght-normal.woff2?url';
 import fontManrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import T from './components/T.astro';
 import Item from './components/Item.astro';
@@ -77,6 +79,8 @@ const home = '/begobe';
 	bodyClass='bgb bgb--carta'
 >
 	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontInstrument} crossorigin />
+	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontInstrumentItalic} crossorigin />
+	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontShantell} crossorigin />
 	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontManrope} crossorigin />
 	<script slot='head' is:inline>
 		(function () {

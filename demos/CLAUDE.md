@@ -15,7 +15,7 @@ Proyecto Astro independiente del portfolio (la raíz del repo). Se despliega sol
 1. Crea `src/demos/<slug>/` y `src/assets/demos/<slug>/`.
 2. Crea `src/pages/<slug>/index.astro` (y `carta.astro` o `carta/[sala].astro` con `getStaticPaths` sobre `venues`), copiando el patrón de las existentes.
 3. Los enlaces internos usan la base `/<slug>` (nunca `/demo/<slug>`).
-4. Las fuentes van como dependencia `@fontsource…` en este `package.json`.
+4. Las fuentes van como dependencia `@fontsource…` en este `package.json`. Precarga en el `<head>` **todas** las que use la página (normal, cursiva y terceras familias) con `?url` + `<link rel="preload" as="font" … crossorigin>`: `DemoLayout` mantiene la página oculta hasta `document.fonts.ready` (máx. 1,5 s), así que una fuente sin precargar retrasa la aparición.
 
 ## Estilos
 

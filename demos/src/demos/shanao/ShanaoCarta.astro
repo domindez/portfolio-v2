@@ -8,6 +8,7 @@ import type { ImageMetadata } from 'astro';
 import DemoLayout from '../../layouts/DemoLayout.astro';
 import fontBricolage from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2?url';
 import fontInter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import fontFrauncesItalic from '@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2?url';
 import Leaf from './components/Leaf.astro';
 import Icon from './components/Icon.astro';
 import Footer from './components/Footer.astro';
@@ -44,6 +45,7 @@ const tagLabel: Record<Tag, { es: string; en: string }> = {
 >
 	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontBricolage} crossorigin />
 	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontInter} crossorigin />
+	<link slot='head' rel='preload' as='font' type='font/woff2' href={fontFrauncesItalic} crossorigin />
 	<script is:inline slot='head'>
 		try {
 			var l = localStorage.getItem('shanao-lang');
