@@ -405,7 +405,7 @@ const pageJsonLd = {
 			work.testimonial && (
 				<section class='cs-quote' aria-label='Testimonio del cliente'>
 					<div class='container'>
-						<figure class='cs-quote__inner' itemscope itemtype='https://schema.org/Review'>
+						<figure class='cs-quote__inner'>
 							<svg
 								class='cs-quote__mark'
 								width='56'
@@ -419,28 +419,22 @@ const pageJsonLd = {
 									fill='currentColor'
 								/>
 							</svg>
-							<blockquote class='cs-quote__text' itemprop='reviewBody'>
+							<blockquote class='cs-quote__text'>
 								{work.testimonial.quote}
 							</blockquote>
 							<figcaption
 								class='cs-quote__author'
-								itemprop='author'
-								itemscope
-								itemtype='https://schema.org/Person'
 							>
 								<div>
-									<p class='cs-quote__name' itemprop='name'>
+									<p class='cs-quote__name'>
 										{work.testimonial.author}
 									</p>
 									<p class='cs-quote__role'>
-										<span itemprop='jobTitle'>{work.testimonial.role}</span>
+										<span>{work.testimonial.role}</span>
 										{' · '}
 										<span
-											itemprop='worksFor'
-											itemscope
-											itemtype='https://schema.org/Organization'
 										>
-											<span itemprop='name'>{work.client}</span>
+											<span>{work.client}</span>
 										</span>
 									</p>
 								</div>
