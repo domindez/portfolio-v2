@@ -27,25 +27,6 @@ const socials = [
 	</div>
 
 	<div class='container'>
-		<div class='footer-cta' data-reveal>
-			<p class='eyebrow'><span class='dot'></span> ¿Listo para empezar?</p>
-			<a href='#contact' class='footer-cta__link'>
-				<span class='serif'>Hablemos</span>
-				<svg
-					width='48'
-					height='48'
-					viewBox='0 0 24 24'
-					fill='none'
-					stroke='currentColor'
-					stroke-width='1.5'
-					stroke-linecap='square'
-					aria-hidden='true'
-				>
-					<path d='M7 17L17 7M17 7H8M17 7V16'></path>
-				</svg>
-			</a>
-		</div>
-
 		<div class='wordmark' aria-hidden='true'>
 			<span>DOMINDEZ</span>
 			<span class='wordmark__line'>STUDIO</span>
@@ -60,7 +41,7 @@ const socials = [
 				</p>
 				<p>
 					Diseño y desarrollo web a medida.<br />
-					Atendemos clientes en toda España, Europa y LATAM.
+					Trabajamos con clientes de toda España, Europa y LATAM.
 				</p>
 			</div>
 			<div class='footer-col'>
@@ -69,7 +50,7 @@ const socials = [
 				<a href='tel:+34660882876' class='footer-link' itemprop='telephone'>+34 660 88 28 76</a>
 			</div>
 			<div class='footer-col'>
-				<p class='footer-label'>Sígueme</p>
+				<p class='footer-label'>Síguenos</p>
 				<div class='footer-socials'>
 					{
 						socials.map((social) => (
@@ -82,10 +63,11 @@ const socials = [
 			</div>
 			<nav class='footer-col' aria-label='Navegación del sitio'>
 				<p class='footer-label'>Navegación</p>
-				<a href='#services' class='footer-link'>Servicios</a>
-				<a href='#work' class='footer-link'>Trabajo</a>
-				<a href='#process' class='footer-link'>Proceso</a>
-				<a href='#contact' class='footer-link'>Contacto</a>
+				<a href='/#work' class='footer-link'>Trabajo</a>
+				<a href='/#services' class='footer-link'>Servicios</a>
+				<a href='/#automation' class='footer-link'>IA</a>
+				<a href='/#process' class='footer-link'>Proceso</a>
+				<a href='/#contact' class='footer-link'>Contacto</a>
 			</nav>
 		</div>
 
@@ -104,59 +86,21 @@ const socials = [
 <style>
 	.site-footer {
 		position: relative;
-		padding-block: var(--section-y) 2rem;
+		padding-block: clamp(3rem, 6vw, 6rem) 2rem;
 		background: var(--bg);
 		border-top: 1px solid var(--border);
 		overflow: hidden;
 	}
 
-	.footer-cta {
-		display: flex;
-		flex-direction: column;
-		gap: 1.5rem;
-		margin-bottom: 4rem;
-	}
-
-	.footer-cta__link {
-		display: inline-flex;
-		align-items: center;
-		gap: 1rem;
-		font-size: clamp(3rem, 8vw, 6rem);
-		font-weight: 500;
-		letter-spacing: -0.04em;
-		line-height: 0.9;
-		color: var(--fg);
-		transition: color 0.4s var(--ease-out);
-		width: fit-content;
-	}
-
-	.footer-cta__link .serif {
-		font-family: var(--font-serif);
-		font-style: italic;
-		font-weight: 400;
-	}
-
-	.footer-cta__link:hover {
-		color: var(--accent);
-	}
-
-	.footer-cta__link svg {
-		transition: transform 0.5s var(--ease-spring);
-	}
-
-	.footer-cta__link:hover svg {
-		transform: translate(8px, -8px);
-	}
-
 	.wordmark {
 		display: block;
 		font-family: var(--font-sans);
-		font-size: clamp(3.5rem, 21vw, 17rem);
+		font-size: clamp(2.5rem, 18.4vw, 16.5rem);
 		font-weight: 500;
 		letter-spacing: -0.05em;
 		line-height: 0.85;
 		color: var(--fg-faint);
-		margin-block: 2rem 4rem;
+		margin-block: 0 4rem;
 		pointer-events: none;
 		user-select: none;
 		white-space: nowrap;

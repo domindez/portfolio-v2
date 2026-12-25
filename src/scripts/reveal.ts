@@ -21,42 +21,6 @@ export function initReveal() {
 	elements.forEach((el) => observer.observe(el));
 }
 
-export function initCounters() {
-	const counters = document.querySelectorAll<HTMLElement>('[data-count]');
-
-	if (!counters.length) return;
-
-	const observer = new IntersectionObserver(
-		(entries) => {
-			entries.forEach((entry) => {
-				if (!entry.isIntersecting) return;
-				const el = entry.target as HTMLElement;
-				const target = parseFloat(el.dataset.count || '0');
-				const decimals = parseInt(el.dataset.decimals || '0', 10);
-				const duration = parseInt(el.dataset.duration || '1800', 10);
-				const suffix = el.dataset.suffix || '';
-				const prefix = el.dataset.prefix || '';
-
-				let startTime: number | null = null;
-				const animate = (now: number) => {
-					if (!startTime) startTime = now;
-					const progress = Math.min((now - startTime) / duration, 1);
-					const eased = 1 - Math.pow(1 - progress, 3);
-					const value = (target * eased).toFixed(decimals);
-					el.textContent = `${prefix}${value}${suffix}`;
-					if (progress < 1) requestAnimationFrame(animate);
-					else el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
-				};
-				requestAnimationFrame(animate);
-				observer.unobserve(el);
-			});
-		},
-		{ threshold: 0.4 },
-	);
-
-	counters.forEach((c) => observer.observe(c));
-}
-
 export function initMarquee() {
 	const marquees = document.querySelectorAll<HTMLElement>('[data-marquee]');
 
@@ -66,8 +30,17 @@ export function initMarquee() {
 		const track = marquee.querySelector<HTMLElement>('[data-marquee-track]');
 		if (!track) return;
 
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			marquee.style.overflowX = 'auto';
+			return;
+		}
+
 		// Duplicate content for seamless loop
-		track.innerHTML += track.innerHTML;
+		[...track.children].forEach((child) => {
+			const copy = child.cloneNode(true) as HTMLElement;
+			copy.setAttribute('aria-hidden', 'true');
+			track.append(copy);
+		});
 
 		let pos = 0;
 		let isPaused = false;

@@ -3,7 +3,9 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
+    "predev": "node scripts/make-media.mjs",
     "dev": "astro dev --host",
+    "prebuild": "node scripts/make-media.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"

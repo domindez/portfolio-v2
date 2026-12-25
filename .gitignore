@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# imágenes generadas por scripts/make-media.mjs
+public/generated/
