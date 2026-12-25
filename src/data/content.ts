@@ -39,55 +39,6 @@ export interface Work {
 
 export const works: Work[] = [
 	{
-		slug: 'gottan',
-		link: 'https://gottangrill.com',
-		img: '/works/gottan.jpg',
-		title: 'Gottan Grill',
-		category: 'Restauración',
-		description:
-			'Web de la hamburguesería galardonada con la mejor burger de España y Europa en 2024. Diseño atrevido y rendimiento top.',
-		stack: ['astro', 'typescript', 'tailwind'],
-		year: '2024',
-		client: 'Gottan Grill',
-		industry: 'Gastronomía / Hamburguesería gourmet',
-		duration: '6 semanas',
-		role: 'Diseño, desarrollo, SEO local, fotografía',
-		services: ['Diseño web', 'Desarrollo a medida', 'SEO local', 'Reservas online'],
-		challenge:
-			'Tras ganar el premio a la mejor burger de España y Europa, necesitaban una web a la altura del reconocimiento. Su sitio anterior era un WordPress lento, sin identidad visual y que no aprovechaba el tirón mediático de la marca. Estaban perdiendo reservas a diario porque la experiencia móvil era pobre y el tiempo de carga superaba los 5 segundos.',
-		solution:
-			'Rediseño completo con estética atrevida que refleja la personalidad de la marca. Animaciones sutiles, fotografías en gran formato, sistema de reservas integrado con Cover Manager y conexión con sus redes sociales para viralizar cada lanzamiento. Lighthouse score perfecto en todas las métricas Core Web Vitals.',
-		highlights: [
-			{
-				icon: '◆',
-				title: 'Reservas en tiempo real',
-				description: 'Integración con Cover Manager y widget propio con disponibilidad sincronizada al segundo.',
-			},
-			{
-				icon: '◆',
-				title: 'Carta interactiva',
-				description: 'Menú digital con alérgenos, fotos en alta definición y sección destacada de la burger del mes.',
-			},
-			{
-				icon: '◆',
-				title: 'Lanzamientos virales',
-				description: 'Sistema de teasers y animaciones que acompañan cada nuevo lanzamiento de producto.',
-			},
-		],
-		results: [
-			{ value: '+180%', label: 'Reservas online en 3 meses' },
-			{ value: '#1', label: 'Posición en "mejor burger Málaga"' },
-			{ value: '0.8s', label: 'Tiempo de carga LCP' },
-			{ value: '+45%', label: 'Tiempo medio en página' },
-		],
-		testimonial: {
-			quote:
-				'Dani transformó nuestra presencia online. La web no solo se ve increíble, sino que hemos aumentado mucho las reservas online en tres meses.',
-			author: 'Cliente',
-			role: 'Propietario',
-		},
-	},
-	{
 		slug: 'barmanager',
 		link: 'https://barmanager.app',
 		img: '/works/barmanager.jpg',
@@ -176,6 +127,55 @@ export const works: Work[] = [
 			{ value: '0 papel', label: 'Recibos digitalizados por OCR' },
 			{ value: '1 app', label: 'Para gestionar todo el negocio' },
 		],
+	},
+	{
+		slug: 'gottan',
+		link: 'https://gottangrill.com',
+		img: '/works/gottan.jpg',
+		title: 'Gottan Grill',
+		category: 'Restauración',
+		description:
+			'Web de la hamburguesería galardonada con la mejor burger de España y Europa en 2024. Diseño atrevido y rendimiento top.',
+		stack: ['astro', 'typescript', 'tailwind'],
+		year: '2024',
+		client: 'Gottan Grill',
+		industry: 'Gastronomía / Hamburguesería gourmet',
+		duration: '6 semanas',
+		role: 'Diseño, desarrollo, SEO local, fotografía',
+		services: ['Diseño web', 'Desarrollo a medida', 'SEO local', 'Reservas online'],
+		challenge:
+			'Tras ganar el premio a la mejor burger de España y Europa, necesitaban una web a la altura del reconocimiento. Su sitio anterior era un WordPress lento, sin identidad visual y que no aprovechaba el tirón mediático de la marca. Estaban perdiendo reservas a diario porque la experiencia móvil era pobre y el tiempo de carga superaba los 5 segundos.',
+		solution:
+			'Rediseño completo con estética atrevida que refleja la personalidad de la marca. Animaciones sutiles, fotografías en gran formato, sistema de reservas integrado con Cover Manager y conexión con sus redes sociales para viralizar cada lanzamiento. Lighthouse score perfecto en todas las métricas Core Web Vitals.',
+		highlights: [
+			{
+				icon: '◆',
+				title: 'Reservas en tiempo real',
+				description: 'Integración con Cover Manager y widget propio con disponibilidad sincronizada al segundo.',
+			},
+			{
+				icon: '◆',
+				title: 'Carta interactiva',
+				description: 'Menú digital con alérgenos, fotos en alta definición y sección destacada de la burger del mes.',
+			},
+			{
+				icon: '◆',
+				title: 'Lanzamientos virales',
+				description: 'Sistema de teasers y animaciones que acompañan cada nuevo lanzamiento de producto.',
+			},
+		],
+		results: [
+			{ value: '+180%', label: 'Reservas online en 3 meses' },
+			{ value: '#1', label: 'Posición en "mejor burger Málaga"' },
+			{ value: '0.8s', label: 'Tiempo de carga LCP' },
+			{ value: '+45%', label: 'Tiempo medio en página' },
+		],
+		testimonial: {
+			quote:
+				'Dani transformó nuestra presencia online. La web no solo se ve increíble, sino que hemos aumentado mucho las reservas online en tres meses.',
+			author: 'Cliente',
+			role: 'Propietario',
+		},
 	},
 	{
 		slug: 'politichance',
@@ -345,6 +345,54 @@ export const works: Work[] = [
 		],
 	},
 	{
+		slug: 'hotel-nogalera',
+		link: 'https://hotelnogalera.com/',
+		img: '/works/nogalera.jpg',
+		title: 'Hotel Nogalera',
+		category: 'Hostelería',
+		description: 'Web del hotel con motor de reservas integrado y panel de gestión interno.',
+		stack: ['astro', 'typescript', 'tailwind'],
+		year: '2025',
+		client: 'Hotel Nogalera',
+		industry: 'Hotel boutique urbano',
+		duration: '8 semanas',
+		role: 'Web hotelera, motor de reservas, SEO local',
+		services: ['Web hotelera', 'Motor de reservas', 'SEO local', 'Channel manager'],
+		challenge:
+			'Dependían casi al 100% de Booking y otras OTAs que se llevan hasta el 25% de comisión por reserva. Necesitaban un motor de reservas propio conectado a su channel manager para recuperar margen sin perder presencia en las plataformas. Además, su web estaba en un Wordpress vulnerable a ataques.',
+		solution:
+			'Web multilingüe (ES/EN/DE) con motor de reservas conectado a su channel manager (Cloudbeds). Diseño cuidado con galería inmersiva, integración de opiniones reales de Booking y TripAdvisor, sistema de paquetes especiales con desayuno, parking late check-out y página específica para cada tipo de viajero.',
+		highlights: [
+			{
+				icon: '◆',
+				title: 'Motor de reservas directo',
+				description: 'Reserva sin comisiones con pago seguro y confirmación instantánea.',
+			},
+			{
+				icon: '◆',
+				title: 'Multi-idioma',
+				description: 'Web en español, inglés y alemán con detección automática del idioma del usuario.',
+			},
+			{
+				icon: '◆',
+				title: 'Channel manager sync',
+				description: 'Sincronización bidireccional con Cloudbeds para evitar overbookings.',
+			},
+		],
+		results: [
+			{ value: '+35%', label: 'Reservas directas vs OTAs' },
+			{ value: '+60%', label: 'Revenue por reserva directa' },
+			{ value: '0', label: 'Comisiones a intermediarios' },
+			{ value: '4.8★', label: 'Google Reviews' },
+		],
+		testimonial: {
+			quote:
+				'La web que Daniel nos diseñó ha supuesto un antes y un después. Las reservas directas se han duplicado y los clientes nos felicitan constantemente por lo fácil que es navegar.',
+			author: 'Cliente',
+			role: 'Directora',
+		},
+	},
+	{
 		slug: 'rascator',
 		link: 'https://rascator.com',
 		img: '/works/rascator.jpg',
@@ -427,54 +475,6 @@ export const works: Work[] = [
 			{ value: '1', label: 'Mapa interactivo del mundo' },
 		],
 		schemaType: 'WebSite',
-	},
-	{
-		slug: 'hotel-nogalera',
-		link: 'https://hotelnogalera.com/',
-		img: '/works/nogalera.jpg',
-		title: 'Hotel Nogalera',
-		category: 'Hostelería',
-		description: 'Web del hotel con motor de reservas integrado y panel de gestión interno.',
-		stack: ['astro', 'typescript', 'tailwind'],
-		year: '2025',
-		client: 'Hotel Nogalera',
-		industry: 'Hotel boutique urbano',
-		duration: '8 semanas',
-		role: 'Web hotelera, motor de reservas, SEO local',
-		services: ['Web hotelera', 'Motor de reservas', 'SEO local', 'Channel manager'],
-		challenge:
-			'Dependían casi al 100% de Booking y otras OTAs que se llevan hasta el 25% de comisión por reserva. Necesitaban un motor de reservas propio conectado a su channel manager para recuperar margen sin perder presencia en las plataformas. Además, su web estaba en un Wordpress vulnerable a ataques.',
-		solution:
-			'Web multilingüe (ES/EN/DE) con motor de reservas conectado a su channel manager (Cloudbeds). Diseño cuidado con galería inmersiva, integración de opiniones reales de Booking y TripAdvisor, sistema de paquetes especiales con desayuno, parking late check-out y página específica para cada tipo de viajero.',
-		highlights: [
-			{
-				icon: '◆',
-				title: 'Motor de reservas directo',
-				description: 'Reserva sin comisiones con pago seguro y confirmación instantánea.',
-			},
-			{
-				icon: '◆',
-				title: 'Multi-idioma',
-				description: 'Web en español, inglés y alemán con detección automática del idioma del usuario.',
-			},
-			{
-				icon: '◆',
-				title: 'Channel manager sync',
-				description: 'Sincronización bidireccional con Cloudbeds para evitar overbookings.',
-			},
-		],
-		results: [
-			{ value: '+35%', label: 'Reservas directas vs OTAs' },
-			{ value: '+60%', label: 'Revenue por reserva directa' },
-			{ value: '0', label: 'Comisiones a intermediarios' },
-			{ value: '4.8★', label: 'Google Reviews' },
-		],
-		testimonial: {
-			quote:
-				'La web que Daniel nos diseñó ha supuesto un antes y un después. Las reservas directas se han duplicado y los clientes nos felicitan constantemente por lo fácil que es navegar.',
-			author: 'Cliente',
-			role: 'Directora',
-		},
 	},
 	{
 		slug: 'redqr',
