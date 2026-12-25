@@ -296,10 +296,12 @@ const pageJsonLd = {
 						<dt>Año</dt>
 						<dd>{work.year}</dd>
 					</div>
-					<div class='cs-fact'>
-						<dt>Duración</dt>
-						<dd>{work.duration}</dd>
-					</div>
+					{work.duration && (
+						<div class='cs-fact'>
+							<dt>Duración</dt>
+							<dd>{work.duration}</dd>
+						</div>
+					)}
 					<div class='cs-fact'>
 						<dt>Servicios</dt>
 						<dd>{work.services.join(', ')}</dd>
