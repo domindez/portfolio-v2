@@ -147,10 +147,10 @@ const stats = [
 		position: absolute;
 		inset: 0 0 0 52%;
 		overflow: hidden;
-		/* Se funde con el texto por la izquierda y con el menú por arriba */
+		/* Se funde con el texto por la izquierda, con el menú por arriba y con los logos por abajo */
 		mask-image:
 			linear-gradient(to right, transparent 0%, black 16%),
-			linear-gradient(to bottom, transparent 4.5rem, black 9rem);
+			linear-gradient(to bottom, transparent 4.5rem, black 9rem, black 72%, transparent 100%);
 		mask-composite: intersect;
 	}
 
@@ -212,7 +212,7 @@ const stats = [
 			position: relative;
 			inset: auto;
 			height: clamp(20rem, 80vw, 36rem);
-			mask-image: linear-gradient(to bottom, transparent 0%, black 14%);
+			mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 68%, transparent 100%);
 		}
 
 		.hero__cols {
