@@ -1,91 +1,72 @@
 ---
 import { automationUseCases } from '../data/content';
 
-const values = [
-	{
-		title: 'Auditoría del proceso',
-		description: 'Analizamos tu operativa actual, identificamos cuellos de botella y proponemos dónde la IA aporta valor real.',
-	},
-	{
-		title: 'Piloto en 2–4 semanas',
-		description: 'Empezamos con un flujo pequeño, medible y de bajo riesgo. Ves resultados antes de comprometerte a más.',
-	},
-	{
-		title: 'Sin lock-in',
-		description: 'Usamos herramientas estándar, tu data sigue siendo tuya y te enseñamos a mantenerlo. Nada de cajas negras.',
-	},
+const steps = [
+	{ title: 'Auditoría', description: 'Busco dónde pierdes tiempo y dónde la IA aporta de verdad.' },
+	{ title: 'Piloto en 2–4 semanas', description: 'Empezamos con algo pequeño y medible.' },
+	{ title: 'Sin ataduras', description: 'Herramientas estándar, y tus datos siguen siendo tuyos.' },
 ];
+
+const icons: Record<string, string> = {
+	chat: 'M4 5h16v11H10l-5 4v-4H4z',
+	leads: 'M3 6h18v12H3zM3 7l9 7 9-7',
+	docs: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
+	flow: 'M3 9h6v6H3zM15 3h6v6h-6zM15 15h6v6h-6zM9 12h3M12 6v12M12 6h3M12 18h3',
+	report: 'M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6',
+	agent: 'M5 8h14v11H5zM12 8V4M9 12v2M15 12v2M2 12v3M22 12v3',
+};
 ---
 
 <section class='automation section' id='automation' aria-labelledby='automation-title'>
 	<div class='container'>
-		<header class='section-head' data-reveal>
-			<p class='eyebrow'><span class='dot'></span> IA &amp; Automatización</p>
-			<h2 class='section-title' id='automation-title'>
-				Agentes que <em class='serif-italic'>trabajan</em> para ti.
-			</h2>
-			<p class='section-lede'>
-				Diseñamos y construimos agentes de IA y automatizaciones a medida que eliminan
-				trabajo repetitivo en tu empresa. Te devuelven horas, no más herramientas que
-				manejar.
-			</p>
-		</header>
-
-		<div class='automation__grid'>
-			<aside class='automation__intro' data-reveal>
-				<ul class='automation__values'>
+		<div class='automation__top'>
+			<div class='automation__intro' data-reveal>
+				<h2 class='section-title' id='automation-title'>
+					Agentes de IA que <em class='serif-italic'>trabajan</em> para ti
+				</h2>
+				<p class='section-lede'>
+					Se encargan del trabajo repetitivo de tu empresa y te devuelven horas.
+				</p>
+				<ol class='automation__steps'>
 					{
-						values.map((v, i) => (
-							<li class='automation__value'>
-								<span class='automation__value-num'>0{i + 1}</span>
-								<div>
-									<h3>{v.title}</h3>
-									<p>{v.description}</p>
-								</div>
+						steps.map((step) => (
+							<li>
+								<h3>{step.title}</h3>
+								<p>{step.description}</p>
 							</li>
 						))
 					}
+				</ol>
+				<a href='#contact' class='btn magnetic' data-magnetic='0.3'>
+					<span>Hablemos de tu caso</span>
+				</a>
+			</div>
+
+			<div class='chat' data-reveal role='img' aria-label='Ejemplo: un agente atiende por WhatsApp una reserva para cuatro personas y la anota en la agenda.'>
+				<p class='chat__msg'>Hola, ¿tenéis mesa para 4 el sábado?</p>
+				<p class='chat__msg chat__msg--agent'>¡Hola! Sí, me queda una a las 21:30 en la terraza. ¿Te la reservo?</p>
+				<p class='chat__msg'>Perfecto, a nombre de Ana. Uno es celíaco</p>
+				<p class='chat__msg chat__msg--agent'>Hecho, Ana. He avisado a cocina. ¡Nos vemos el sábado!</p>
+				<ul class='chat__log'>
+					<li>Reserva creada en la agenda</li>
+					<li>Aviso de alergia enviado a cocina</li>
 				</ul>
-
-				<div class='automation__cta'>
-					<a href='#contact' class='btn magnetic' data-magnetic='0.3'>
-						<span>Hablemos de tu caso</span>
-						<svg
-							class='arrow'
-							width='14'
-							height='14'
-							viewBox='0 0 24 24'
-							fill='none'
-							stroke='currentColor'
-							stroke-width='2'
-							stroke-linecap='square'
-							aria-hidden='true'
-						>
-							<path d='M7 17L17 7M17 7H8M17 7V16'></path>
-						</svg>
-					</a>
-					<a href='#process' class='btn btn--ghost magnetic' data-magnetic='0.3'>
-						<span>Cómo lo hacemos</span>
-					</a>
-				</div>
-			</aside>
-
-			<div class='automation__cases' data-reveal-stagger>
-				{
-					automationUseCases.map((useCase) => (
-						<article class='automation__card'>
-							<div class='automation__card-head'>
-								<span class='automation__card-icon' aria-hidden='true'>
-									{useCase.icon}
-								</span>
-								<h3 class='automation__card-title'>{useCase.title}</h3>
-							</div>
-							<p class='automation__card-desc'>{useCase.description}</p>
-						</article>
-					))
-				}
 			</div>
 		</div>
+
+		<ul class='automation__cases' data-reveal-stagger>
+			{
+				automationUseCases.map((useCase) => (
+					<li class='case'>
+						<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linejoin='round' aria-hidden='true'>
+							<path d={icons[useCase.icon]} />
+						</svg>
+						<h3>{useCase.title}</h3>
+						<p>{useCase.summary}</p>
+					</li>
+				))
+			}
+		</ul>
 	</div>
 </section>
 
@@ -95,157 +76,147 @@ const values = [
 		border-block: 1px solid var(--border);
 	}
 
-	.automation__grid {
+	.automation__top {
 		display: grid;
-		grid-template-columns: 0.85fr 1.15fr;
-		gap: 3rem;
-		align-items: start;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(2.5rem, 6vw, 6rem);
+		align-items: center;
 	}
 
-	/* Intro column (sticky on desktop) */
 	.automation__intro {
-		position: sticky;
-		top: 6rem;
 		display: flex;
 		flex-direction: column;
-		gap: 2.5rem;
-	}
-
-	.automation__values {
-		display: flex;
-		flex-direction: column;
+		align-items: flex-start;
 		gap: 1.5rem;
 	}
 
-	.automation__value {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: 1rem;
-		padding-block: 1.25rem;
-		border-top: 1px solid var(--border);
-	}
-
-	.automation__value:last-child {
-		border-bottom: 1px solid var(--border);
-	}
-
-	.automation__value-num {
-		font-family: var(--font-mono);
-		font-size: var(--fs-200);
-		letter-spacing: 0.16em;
-		color: var(--accent);
-		padding-top: 0.25rem;
-	}
-
-	.automation__value h3 {
-		font-size: var(--fs-400);
-		font-weight: 500;
-		letter-spacing: -0.02em;
-		margin-bottom: 0.4rem;
-	}
-
-	.automation__value p {
-		font-size: var(--fs-200);
-		color: var(--fg-dim);
-		line-height: 1.55;
-	}
-
-	.automation__cta {
+	.automation__steps {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
+		flex-direction: column;
+		gap: 1rem;
+		margin-block: 0.5rem 0.75rem;
 	}
 
-	/* Cases grid */
+	.automation__steps li {
+		padding-left: 1.6rem;
+		position: relative;
+	}
+
+	.automation__steps li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.42em;
+		width: 0.6rem;
+		height: 0.6rem;
+		border-radius: 50%;
+		background: var(--accent);
+	}
+
+	.automation__steps h3 {
+		font-size: var(--fs-400);
+		line-height: 1.3;
+	}
+
+	.automation__steps p {
+		color: var(--fg-dim);
+	}
+
+	.chat {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		padding: clamp(1.25rem, 3vw, 2.5rem);
+		border-radius: var(--radius-xl);
+		background: var(--accent);
+		color: var(--accent-ink);
+	}
+
+	.chat__msg {
+		max-width: 82%;
+		padding: 0.8rem 1.1rem;
+		border-radius: 1.25rem 1.25rem 1.25rem 0.3rem;
+		background: var(--accent-ink);
+		color: var(--fg);
+		font-size: var(--fs-300);
+		line-height: 1.4;
+	}
+
+	.chat__msg--agent {
+		align-self: flex-end;
+		border-radius: 1.25rem 1.25rem 0.3rem 1.25rem;
+		background: #fff;
+		color: var(--accent-ink);
+	}
+
+	.chat__log {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		margin-top: 0.75rem;
+		padding-top: 1.1rem;
+		border-top: 1px solid rgba(10, 10, 10, 0.25);
+		font-size: var(--fs-200);
+		font-weight: 600;
+	}
+
+	.chat__log li::before {
+		content: '✓';
+		margin-right: 0.5rem;
+	}
+
 	.automation__cases {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 1rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(2rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 3rem);
+		margin-top: clamp(3rem, 6vw, 5rem);
 	}
 
-	.automation__card {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-		padding: 1.5rem;
-		background: var(--bg-3);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-lg);
-		min-height: 240px;
-		transition:
-			border-color 0.4s var(--ease-out),
-			transform 0.5s var(--ease-out);
+	.case {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		grid-template-rows: auto 1fr;
+		gap: 0.4rem 1rem;
 	}
 
-	.automation__card:hover {
-		border-color: var(--border-accent);
-		transform: translateY(-3px);
-	}
-
-	.automation__card-head {
-		display: flex;
-		flex-direction: column;
-		gap: 0.6rem;
-	}
-
-	.automation__card-icon {
-		font-family: var(--font-mono);
-		font-size: var(--fs-300);
+	.case svg {
+		grid-row: span 2;
+		width: 2.9rem;
+		height: 2.9rem;
+		padding: 0.7rem;
+		border-radius: var(--radius);
+		background: var(--accent-dim);
 		color: var(--accent);
-		line-height: 1;
 	}
 
-	.automation__card-title {
+	.case h3 {
 		font-size: var(--fs-400);
-		font-weight: 500;
-		letter-spacing: -0.02em;
-		line-height: 1.2;
+		line-height: 1.25;
 	}
 
-	.automation__card-desc {
-		font-size: var(--fs-200);
+	.case p {
 		color: var(--fg-dim);
-		line-height: 1.55;
-		flex-grow: 1;
+		line-height: 1.45;
 	}
 
-	.serif-italic {
-		font-family: var(--font-serif);
-		font-style: italic;
-		font-weight: 400;
-		color: var(--accent);
-	}
-
-	/* Tablet */
-	@media (max-width: 1100px) {
-		.automation__grid {
+	@media (max-width: 1000px) {
+		.automation__top {
 			grid-template-columns: 1fr;
-			gap: 2.5rem;
 		}
 
-		.automation__intro {
-			position: static;
+		.automation__cases {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
-	/* Mobile */
-	@media (max-width: 700px) {
+	@media (max-width: 600px) {
 		.automation__cases {
 			grid-template-columns: 1fr;
+			gap: 1.5rem;
 		}
 
-		.automation__card {
-			min-height: 0;
-		}
-
-		.automation__cta {
-			width: 100%;
-		}
-
-		.automation__cta .btn {
-			flex: 1;
-			justify-content: center;
+		.chat__msg {
+			max-width: 90%;
 		}
 	}
 </style>

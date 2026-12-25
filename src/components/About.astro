@@ -1,0 +1,134 @@
+---
+import { techs } from '../data/home';
+---
+
+<section class='about section' id='about'>
+	<div class='container about__grid'>
+		<div class='about__portrait' data-reveal>
+			<img
+				src='/daniel-dominguez.webp'
+				alt='Retrato pixelado de Daniel Domínguez, con gorra hacia atrás'
+				width='540'
+				height='540'
+				loading='lazy'
+				decoding='async'
+			/>
+		</div>
+
+		<div class='about__body' data-reveal>
+			<h2 class='section-title'>
+				Hola, soy <em class='serif-italic'>Dani</em>
+			</h2>
+			<p class='section-lede'>
+				Diseño, programo y entrego cada proyecto. Hablas siempre conmigo, del primer boceto
+				al mantenimiento.
+			</p>
+
+			<div class='about__tech' id='stack'>
+				<h3>Con qué trabajo</h3>
+				<ul>
+					{
+						techs.map((tech) => (
+							<li>
+								<span class='about__logo'>
+									<img src={`/generated/logos/${tech.logo}.webp`} alt='' loading='lazy' decoding='async' />
+								</span>
+								{tech.name}
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.about {
+		padding-top: 0;
+	}
+
+	.about__grid {
+		display: grid;
+		grid-template-columns: 5fr 7fr;
+		gap: clamp(2.5rem, 6vw, 6rem);
+		align-items: center;
+	}
+
+	.about__portrait {
+		position: relative;
+		aspect-ratio: 1;
+		border-radius: var(--radius-xl);
+		overflow: hidden;
+		background: var(--accent);
+	}
+
+	/* El busto se sale por abajo para que los hombros lleguen al borde */
+	.about__portrait img {
+		position: absolute;
+		left: -9%;
+		top: 6%;
+		width: 118%;
+		max-width: none;
+		height: auto;
+		image-rendering: pixelated;
+	}
+
+	.about__body {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	.about__tech {
+		margin-top: 1rem;
+	}
+
+	.about__tech h3 {
+		font-size: var(--fs-400);
+		margin-bottom: 1.1rem;
+	}
+
+	.about__tech ul {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 1.1rem 0.75rem;
+	}
+
+	.about__tech li {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: var(--fs-100);
+		color: var(--fg-dim);
+		text-align: center;
+	}
+
+	.about__logo {
+		display: grid;
+		place-items: center;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		border-radius: var(--radius);
+		background: var(--fg);
+	}
+
+	.about__logo img {
+		width: 2.25rem;
+		height: 2.25rem;
+		object-fit: contain;
+	}
+
+	@media (max-width: 1000px) {
+		.about__tech ul {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 700px) {
+		.about__grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

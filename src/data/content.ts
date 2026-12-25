@@ -1052,51 +1052,59 @@ export interface Service {
 }
 
 export interface AutomationUseCase {
-	icon: string;
+	icon: 'chat' | 'leads' | 'docs' | 'flow' | 'report' | 'agent';
 	title: string;
+	/** Versión corta para la portada. */
+	summary: string;
 	description: string;
 	stack: string[];
 }
 
 export const automationUseCases: AutomationUseCase[] = [
 	{
-		icon: '◆',
+		icon: 'chat',
 		title: 'Atención al cliente 24/7',
+		summary: 'Responde dudas reales y te pasa solo lo que hace falta.',
 		description:
 			'Agentes conectados a tu base de conocimiento que responden dudas reales, filtran consultas y derivan a humanos solo cuando hace falta.',
 		stack: ['OpenAI', 'Anthropic', 'RAG'],
 	},
 	{
-		icon: '◆',
+		icon: 'leads',
 		title: 'Cualificación y seguimiento de leads',
+		summary: 'Lee los emails, los clasifica y te avisa cuando toca actuar.',
 		description:
 			'Agentes que leen emails, los clasifican, redactan respuestas y avisan a tu equipo cuando toca actuar. Sin perder leads en el limbo.',
 		stack: ['n8n', 'Make', 'Gmail'],
 	},
 	{
-		icon: '◆',
+		icon: 'docs',
 		title: 'OCR y procesamiento de documentos',
+		summary: 'Facturas y albaranes entran solos en tu sistema.',
 		description:
 			'Facturas, albaranes, contratos… los escaneas, los entiendes, los metes en tu sistema. Sin picar datos a mano.',
 		stack: ['Claude', 'OpenAI Vision', 'OCR'],
 	},
 	{
-		icon: '◆',
+		icon: 'flow',
 		title: 'Automatizaciones entre tus herramientas',
+		summary: 'CRM, contabilidad, email y WhatsApp conectados.',
 		description:
 			'Conecto tu CRM, tu contabilidad, tu email, tu WhatsApp y tu hoja de cálculo. Lo que hoy haces a mano, automatizado.',
 		stack: ['Zapier', 'n8n', 'APIs'],
 	},
 	{
-		icon: '◆',
+		icon: 'report',
 		title: 'Resúmenes y reporting automático',
+		summary: 'Reuniones y tickets convertidos en un informe listo.',
 		description:
 			'Reuniones, llamadas, tickets, conversaciones: tu agente escucha, resume y te entrega el informe listo para leer.',
 		stack: ['Whisper', 'Claude', 'Notion'],
 	},
 	{
-		icon: '◆',
+		icon: 'agent',
 		title: 'Agentes a medida para procesos internos',
+		summary: 'Presupuestos, pedidos o soporte, con tus propios datos.',
 		description:
 			'Diseñamos un agente para tu proceso concreto: presupuestos, pedidos, soporte técnico, control de calidad. Lo entrenamos con tu data.',
 		stack: ['CrewAI', 'LangChain', 'Fine-tuning'],
@@ -1146,6 +1154,8 @@ export const services: Service[] = [
 export interface ProcessStep {
 	number: string;
 	title: string;
+	/** Versión corta para la portada. */
+	summary: string;
 	description: string;
 }
 
@@ -1153,30 +1163,35 @@ export const process: ProcessStep[] = [
 	{
 		number: '01',
 		title: 'Descubrimiento',
+		summary: 'Me cuentas tu negocio y qué necesitas. Sin compromiso ni jerga.',
 		description:
 			'Hablamos sobre tu negocio, tu público y tus objetivos. Sin compromiso, sin jargon. Entiendo qué necesitas antes de proponer nada.',
 	},
 	{
 		number: '02',
 		title: 'Estrategia',
+		summary: 'Te presento un plan claro, con plazos y presupuesto.',
 		description:
 			'Defino arquitectura, contenido y propuesta visual. Te presento un plan claro con plazos, presupuesto y entregables concretos.',
 	},
 	{
 		number: '03',
 		title: 'Diseño & Desarrollo',
+		summary: 'Ves avances reales cada semana, no solo al final.',
 		description:
 			'Iteramos sobre el diseño y construyo con código a medida. Ves avances reales cada semana, no solo al final.',
 	},
 	{
 		number: '04',
 		title: 'Lanzamiento',
+		summary: 'Lo publico, lo optimizo y lo posiciono en Google.',
 		description:
 			'Pongo la web en producción, optimizo rendimiento, posiciono en Google y te entrego todo listo para funcionar.',
 	},
 	{
 		number: '05',
 		title: 'Crecimiento',
+		summary: 'Mantenimiento, mejoras y nuevas funciones cuando las necesites.',
 		description:
 			'Te acompaño después del lanzamiento con mantenimiento, mejoras y nuevas funcionalidades según tu negocio crece.',
 	},
@@ -1184,129 +1199,30 @@ export const process: ProcessStep[] = [
 
 export interface Testimonial {
 	quote: string;
-	author: string;
 	role: string;
 	company: string;
+	/** Ficha del proyecto en /works. */
+	slug: string;
 }
 
 export const testimonials: Testimonial[] = [
 	{
-		quote:
-			'Dani transformó nuestra presencia online. La web no solo se ve increíble, sino que hemos aumentado mucho las reservas online en tres meses.',
-		author: 'Cliente',
+		quote: 'La web no solo se ve increíble, sino que hemos aumentado mucho las reservas online en tres meses.',
 		role: 'Propietario',
 		company: 'Gottan Grill',
-	},
-	{
-		quote:
-			'Profesional, rápido y con un ojo increíble para el detalle. Entendió nuestra visión desde el primer día y la llevó más allá de lo esperado.',
-		author: 'Cliente',
-		role: 'CEO',
-		company: 'Barmanager',
+		slug: 'gottan',
 	},
 	{
 		quote:
 			'Después de trabajar con tres agencias, dimos con Daniel. La diferencia se nota en los pequeños detalles y en los resultados.',
-		author: 'Cliente',
 		role: 'Fundador',
 		company: 'Moneyz',
+		slug: 'moneyz',
 	},
 	{
-		quote:
-			'La web que Daniel nos diseñó ha supuesto un antes y un después. Las reservas directas se han duplicado y los clientes nos felicitan constantemente por lo fácil que es navegar.',
-		author: 'Cliente',
-		role: 'Directora',
-		company: 'Hotel Nogalera',
-	},
-	{
-		quote:
-			'Necesitábamos una plataforma que funcionara desde el día uno y escalara sin problemas. Daniel entregó ambas cosas con un código limpio y un soporte post-lanzamiento impecable.',
-		author: 'Cliente',
-		role: 'CTO',
-		company: 'Barmanager',
-	},
-	{
-		quote:
-			'Trabajar con Dani es fácil. Entiende lo que necesitas, propone soluciones mejores de las que habías imaginado y cumple plazos. Ya trabajamos con él en todos los proyectos nuevos.',
-		author: 'Cliente',
+		quote: 'Entiende lo que necesitas, propone soluciones mejores de las que habías imaginado y cumple plazos.',
 		role: 'Fundadora',
 		company: 'Seixis Cheesecakes',
+		slug: 'seixis',
 	},
-];
-
-export interface StackItem {
-	name: string;
-	category: string;
-}
-
-export const stack: StackItem[] = [
-	{ name: 'TypeScript', category: 'Lenguajes' },
-	{ name: 'JavaScript', category: 'Lenguajes' },
-	{ name: 'Python', category: 'Lenguajes' },
-	{ name: 'SQL', category: 'Lenguajes' },
-	{ name: 'HTML5', category: 'Lenguajes' },
-
-	{ name: 'React', category: 'Frameworks' },
-	{ name: 'Next.js', category: 'Frameworks' },
-	{ name: 'Astro', category: 'Frameworks' },
-	{ name: 'Remix', category: 'Frameworks' },
-	{ name: 'Express', category: 'Frameworks' },
-
-	{ name: 'Tailwind CSS', category: 'Estilos' },
-	{ name: 'CSS Modules', category: 'Estilos' },
-	{ name: 'Sass', category: 'Estilos' },
-	{ name: 'Styled Components', category: 'Estilos' },
-	{ name: 'Framer Motion', category: 'Estilos' },
-	{ name: 'GSAP', category: 'Estilos' },
-
-	{ name: 'Node.js', category: 'Runtime & Server' },
-	{ name: 'Vercel', category: 'Runtime & Server' },
-	{ name: 'Cloudflare Workers', category: 'Runtime & Server' },
-	{ name: 'Edge Functions', category: 'Runtime & Server' },
-
-	{ name: 'MongoDB', category: 'Bases de datos' },
-	{ name: 'PostgreSQL', category: 'Bases de datos' },
-	{ name: 'Firebase', category: 'Bases de datos' },
-	{ name: 'Supabase', category: 'Bases de datos' },
-	{ name: 'PlanetScale', category: 'Bases de datos' },
-	{ name: 'Redis', category: 'Bases de datos' },
-
-	{ name: 'Azure', category: 'Cloud & DevOps' },
-	{ name: 'Vercel', category: 'Cloud & DevOps' },
-	{ name: 'Cloudflare', category: 'Cloud & DevOps' },
-	{ name: 'Docker', category: 'Cloud & DevOps' },
-	{ name: 'GitHub Actions', category: 'Cloud & DevOps' },
-	{ name: 'AWS S3', category: 'Cloud & DevOps' },
-
-	{ name: 'OpenAI', category: 'IA & APIs' },
-	{ name: 'Anthropic Claude', category: 'IA & APIs' },
-	{ name: 'OpenCode', category: 'IA & APIs' },
-	{ name: 'Stripe', category: 'IA & APIs' },
-	{ name: 'Resend', category: 'IA & APIs' },
-	{ name: 'Twilio', category: 'IA & APIs' },
-	{ name: 'SendGrid', category: 'IA & APIs' },
-
-	{ name: 'CrewAI', category: 'Agentes & Automatización' },
-	{ name: 'LangChain', category: 'Agentes & Automatización' },
-	{ name: 'n8n', category: 'Agentes & Automatización' },
-	{ name: 'Make', category: 'Agentes & Automatización' },
-	{ name: 'Openclaw', category: 'Agentes & Automatización' },
-	{ name: 'Automatización de proyectos', category: 'Agentes & Automatización' },
-
-	{ name: 'Git', category: 'Herramientas' },
-	{ name: 'VS Code', category: 'Herramientas' },
-	{ name: 'Figma', category: 'Herramientas' },
-	{ name: 'Notion', category: 'Herramientas' },
-	{ name: 'Vite', category: 'Herramientas' },
-	{ name: 'pnpm', category: 'Herramientas' },
-
-	{ name: 'WordPress', category: 'CMS' },
-	{ name: 'Strapi', category: 'CMS' },
-	{ name: 'Sanity', category: 'CMS' },
-	{ name: 'Payload CMS', category: 'CMS' },
-
-	{ name: 'Electron', category: 'Desktop & Móvil' },
-	{ name: 'React Native', category: 'Desktop & Móvil' },
-	{ name: 'PWA', category: 'Desktop & Móvil' },
-	{ name: 'Tauri', category: 'Desktop & Móvil' },
 ];

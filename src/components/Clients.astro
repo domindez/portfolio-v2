@@ -1,9 +1,6 @@
 ---
-import { Image } from 'astro:assets';
-
 const clients: { slug: string; name: string }[] = [
 	{ slug: 'gottan', name: 'Gottan Grill' },
-	{ slug: 'bsmash', name: 'BSmash' },
 	{ slug: 'dak', name: 'Dak Burger' },
 	{ slug: 'masai', name: 'Masai' },
 	{ slug: 'lucky', name: 'Lucky' },
@@ -28,119 +25,71 @@ const clients: { slug: string; name: string }[] = [
 ];
 ---
 
-<section class='clients'>
-	<div class='container'>
-		<header class='section-head' data-reveal>
-			<p class='eyebrow'><span class='dot'></span> Confían en nosotros</p>
-			<h2 class='section-title'>
-				Más de <em class='serif-italic'>100 clientes</em><br />
-				que vuelven.
-			</h2>
-			<p class='section-lede'>
-				Restaurantes, hoteles, startups, freelancers, profesionales. Trabajamos con quien
-				valora el detalle.
-			</p>
-		</header>
-	</div>
-
-	<div class='clients__marquee' data-marquee data-direction='left' data-speed='45' aria-label='Logos de clientes de Domindez Studio'>
-		<div class='clients__track' data-marquee-track>
+<section class='clients' aria-label='Clientes'>
+	<p class='clients__label container'>Más de 100 clientes, muchos de ellos bares y restaurantes</p>
+	<div class='clients__marquee' data-marquee data-direction='left' data-speed='40'>
+		<ul class='clients__track' data-marquee-track>
 			{
-				clients.concat(clients).map((client) => (
-					<div class='clients__item' title={`${client.name} — cliente de Domindez Studio`}>
-						<Image
+				clients.map((client) => (
+					<li class='clients__item'>
+						<img
+							class:list={{ 'has-tint': client.slug === 'casita-abuela' }}
+							src={`/customers-logos/${client.slug}.webp`}
+							alt={client.name}
+							width='200'
+							height='120'
 							loading='lazy'
 							decoding='async'
-							width={200}
-							height={200}
-							src={`/customers-logos/${client.slug}.webp`}
-							alt={`Logo de ${client.name}, cliente de Domindez Studio`}
 						/>
-					</div>
+					</li>
 				))
 			}
-		</div>
+		</ul>
 	</div>
 </section>
 
 <style>
+	/* Franja clara: la mayoría de los logos son oscuros y sobre negro no se ven */
 	.clients {
-		padding-block: 5rem 4rem;
-		background: var(--bg);
+		padding-block: 2rem 2.25rem;
+		background: var(--fg);
+		color: var(--bg);
 		overflow: hidden;
 	}
 
-	.serif-italic {
-		font-family: var(--font-serif);
-		font-style: italic;
-		font-weight: 400;
-		color: var(--accent);
+	.clients__label {
+		font-size: var(--fs-200);
+		text-align: center;
+		margin-bottom: 1.5rem;
 	}
 
 	.clients__marquee {
-		position: relative;
 		overflow: hidden;
-		margin-top: 3rem;
-		mask-image: linear-gradient(
-			to right,
-			transparent 0%,
-			black 5%,
-			black 95%,
-			transparent 100%
-		);
 	}
 
 	.clients__track {
 		display: inline-flex;
-		gap: 1rem;
 		align-items: center;
-		padding-left: 1rem;
 		will-change: transform;
 	}
 
 	.clients__item {
 		flex-shrink: 0;
-		width: 180px;
-		height: 120px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 0.75rem;
-		background: var(--bg-2);
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
-		overflow: hidden;
-		transition:
-			border-color 0.3s var(--ease-out),
-			background 0.3s var(--ease-out);
-	}
-
-	.clients__item:hover {
-		border-color: var(--border-strong);
-		background: var(--bg-3);
+		width: clamp(6rem, 9vw, 8rem);
+		height: clamp(3.75rem, 5.5vw, 5rem);
+		margin-right: clamp(2rem, 4vw, 4rem);
 	}
 
 	.clients__item img {
 		width: 100%;
 		height: 100%;
-		min-width: 0;
-		min-height: 0;
 		object-fit: contain;
-		filter: grayscale(1) brightness(1.4);
-		opacity: 0.6;
-		transition: all 0.3s var(--ease-out);
+		filter: grayscale(1) brightness(0.8) contrast(1.15);
+		mix-blend-mode: multiply;
 	}
 
-	.clients__item:hover img {
-		filter: grayscale(0) brightness(1);
-		opacity: 1;
-	}
-
-	@media (max-width: 600px) {
-		.clients__item {
-			width: 130px;
-			height: 90px;
-			padding: 0.5rem;
-		}
+	/* Este logo trae un fondo gris propio */
+	.clients__item img.has-tint {
+		filter: grayscale(1) brightness(1.45) contrast(1.4);
 	}
 </style>

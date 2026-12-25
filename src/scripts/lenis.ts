@@ -25,13 +25,13 @@ export function initLenis() {
 	document.documentElement.classList.add('lenis');
 
 	// Anchor links
-	document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+	document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((link) => {
 		link.addEventListener('click', (e) => {
-			const href = link.getAttribute('href');
-			if (!href || href === '#') return;
-			const target = document.querySelector(href);
+			if (!link.hash || link.origin !== location.origin || link.pathname !== location.pathname) return;
+			const target = document.querySelector(link.hash);
 			if (!target) return;
 			e.preventDefault();
+			history.pushState(null, '', link.hash);
 			lenis.scrollTo(target as HTMLElement, { offset: -80, duration: 1.5 });
 		});
 	});

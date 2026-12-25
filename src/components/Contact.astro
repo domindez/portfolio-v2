@@ -1,27 +1,17 @@
 ---
 const perks = [
-	'Respuesta en 24h',
-	'Presupuesto sin compromiso'
+	'Respuesta en menos de 24 horas',
+	'Presupuesto cerrado y sin compromiso',
 ];
 ---
 
 <section class='contact section' id='contact' aria-labelledby='contact-title'>
 	<div class='container'>
-		<header class='section-head' data-reveal>
-			<p class='eyebrow'><span class='dot'></span> Contacto</p>
-			<h2 class='section-title' id='contact-title'>
-				¿Listo para<br />
-				<em class='serif-italic'>empezar</em>?
-			</h2>
-			<p class='section-lede'>
-				Cuéntanos tu proyecto. Respondemos siempre en menos de 24h, con ideas reales y un
-				presupuesto claro. Sin compromiso, sin sorpresas.
-			</p>
-		</header>
-
 		<div class='contact__grid'>
 			<div class='contact__left' data-reveal>
-
+				<h2 class='contact__title' id='contact-title'>
+					Cuéntame qué tienes <em>en mente</em>
+				</h2>
 				<ul class='contact__perks'>
 					{
 						perks.map((perk) => (
@@ -71,7 +61,7 @@ const perks = [
 
 				<label class='contact__field contact__field--full'>
 					<span>Mensaje</span>
-					<textarea name='message' rows='4' placeholder='Cuéntanos sobre tu proyecto...' required></textarea>
+					<textarea name='message' rows='4' placeholder='¿Qué necesitas? Con dos líneas me vale' required></textarea>
 				</label>
 
 				<button type='submit' class='btn magnetic' data-magnetic='0.3'>
@@ -92,7 +82,7 @@ const perks = [
 				</button>
 
 				<p class='contact__note' data-contact-note>
-					Te respondemos en menos de 24h.
+					Te respondo en menos de 24 horas.
 				</p>
 			</form>
 		</div>
@@ -101,15 +91,14 @@ const perks = [
 
 <style>
 	.contact {
-		background: var(--bg);
-		border-top: 1px solid var(--border);
-		position: relative;
+		background: var(--accent);
+		color: var(--accent-ink);
 	}
 
 	.contact__grid {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 4rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(2.5rem, 5vw, 4rem);
 		align-items: start;
 	}
 
@@ -121,23 +110,13 @@ const perks = [
 
 	.contact__title {
 		font-size: var(--fs-800);
-		font-weight: 500;
-		letter-spacing: -0.04em;
-		line-height: 0.9;
+		letter-spacing: -0.045em;
+		line-height: 0.96;
 	}
 
-	.serif-italic {
+	.contact__title em {
 		font-family: var(--font-serif);
-		font-style: italic;
 		font-weight: 400;
-		color: var(--accent);
-	}
-
-	.contact__lede {
-		font-size: var(--fs-400);
-		color: var(--fg-dim);
-		line-height: 1.5;
-		max-width: 45ch;
 	}
 
 	.contact__perks {
@@ -152,7 +131,6 @@ const perks = [
 		align-items: center;
 		gap: 0.75rem;
 		font-size: var(--fs-300);
-		color: var(--fg);
 	}
 
 	.contact__check {
@@ -161,8 +139,8 @@ const perks = [
 		width: 22px;
 		height: 22px;
 		border-radius: 50%;
-		background: var(--accent);
-		color: var(--accent-ink);
+		background: var(--accent-ink);
+		color: var(--accent);
 	}
 
 	.contact__direct {
@@ -170,7 +148,7 @@ const perks = [
 		flex-direction: column;
 		gap: 0.75rem;
 		padding-top: 1.5rem;
-		border-top: 1px solid var(--border);
+		border-top: 1px solid rgba(10, 10, 10, 0.25);
 	}
 
 	.contact__direct-link {
@@ -180,16 +158,13 @@ const perks = [
 		transition: color 0.3s var(--ease-out);
 	}
 
-	.contact__direct-link:hover {
-		color: var(--accent);
+	.contact__direct-link:hover .contact__direct-value {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 
 	.contact__direct-label {
-		font-family: var(--font-mono);
-		font-size: var(--fs-100);
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		color: var(--fg-mute);
+		font-size: var(--fs-200);
 	}
 
 	.contact__direct-value {
@@ -201,11 +176,11 @@ const perks = [
 	/* Form */
 	.contact__form {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1.25rem;
 		padding: 2.5rem;
-		background: var(--bg-2);
-		border: 1px solid var(--border);
+		background: var(--bg);
+		color: var(--fg);
 		border-radius: var(--radius-xl);
 	}
 
@@ -220,16 +195,14 @@ const perks = [
 	}
 
 	.contact__field span {
-		font-family: var(--font-mono);
-		font-size: var(--fs-100);
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		color: var(--fg-mute);
+		font-size: var(--fs-200);
+		color: var(--fg-dim);
 	}
 
 	.contact__field input,
 	.contact__field select,
 	.contact__field textarea {
+		width: 100%;
 		padding: 0.85rem 1rem;
 		background: var(--bg-3);
 		border: 1px solid var(--border);
@@ -279,7 +252,6 @@ const perks = [
 		font-size: var(--fs-100);
 		color: var(--fg-mute);
 		text-align: center;
-		font-family: var(--font-mono);
 		min-height: 1.4em;
 		transition: color 0.3s var(--ease-out);
 	}
@@ -292,7 +264,7 @@ const perks = [
 		color: #ff6b6b;
 	}
 
-	@media (max-width: 1000px) {
+	@media (max-width: 900px) {
 		.contact__grid {
 			grid-template-columns: 1fr;
 			gap: 3rem;
@@ -360,7 +332,7 @@ const perks = [
 			try {
 				await emailjs.send(SERVICE_ID, TEMPLATE_ID, params);
 
-				setNote('¡Mensaje enviado! Te respondemos en menos de 24h.', 'is-success');
+				setNote('¡Mensaje enviado! Te respondo en menos de 24 horas.', 'is-success');
 				form.reset();
 
 				if (typeof window !== 'undefined' && (window as any).dataLayer) {
@@ -368,7 +340,7 @@ const perks = [
 				}
 			} catch (err) {
 				console.error('EmailJS error:', err);
-				setNote('No se pudo enviar. Escríbenos a hola@domindez.com.', 'is-error');
+				setNote('No se pudo enviar. Escríbeme a hola@domindez.com.', 'is-error');
 			} finally {
 				submitBtn.disabled = false;
 				submitBtn.style.opacity = '';
