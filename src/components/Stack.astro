@@ -1,0 +1,84 @@
+---
+import { techs } from '../data/home';
+---
+
+<section class='stack section' id='stack'>
+	<div class='container'>
+		<header class='section-head' data-reveal>
+			<h2 class='section-title'>
+				Con qué <em class='serif-italic'>trabajamos</em>
+			</h2>
+			<p class='section-lede'>
+				Diseñamos, programamos y entregamos cada proyecto. Hablas siempre con la
+				misma persona, del primer boceto al mantenimiento.
+			</p>
+		</header>
+
+		<ul class='stack__grid' data-reveal-stagger>
+			{
+				techs.map((tech) => (
+					<li>
+						<span class='stack__logo'>
+							<img src={`/generated/logos/${tech.logo}.webp`} alt='' loading='lazy' decoding='async' />
+						</span>
+						{tech.name}
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.stack {
+		padding-top: 0;
+	}
+
+	.stack__grid {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 1.75rem 1rem;
+	}
+
+	.stack__grid li {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.6rem;
+		font-size: var(--fs-200);
+		color: var(--fg-dim);
+		text-align: center;
+	}
+
+	.stack__logo {
+		display: grid;
+		place-items: center;
+		width: 100%;
+		aspect-ratio: 5 / 3;
+		border-radius: var(--radius);
+		background: var(--fg);
+	}
+
+	.stack__logo img {
+		width: clamp(2.25rem, 4vw, 3.25rem);
+		height: clamp(2.25rem, 4vw, 3.25rem);
+		object-fit: contain;
+	}
+
+	@media (max-width: 800px) {
+		.stack__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 1.25rem 0.75rem;
+		}
+
+		.stack__grid li {
+			font-size: var(--fs-100);
+		}
+	}
+
+	@media (max-width: 480px) {
+		.stack__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+</style>
