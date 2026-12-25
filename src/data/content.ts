@@ -1090,7 +1090,7 @@ export const automationUseCases: AutomationUseCase[] = [
 		title: 'Automatizaciones entre tus herramientas',
 		summary: 'CRM, contabilidad, email y WhatsApp conectados.',
 		description:
-			'Conecto tu CRM, tu contabilidad, tu email, tu WhatsApp y tu hoja de cálculo. Lo que hoy haces a mano, automatizado.',
+			'Conectamos tu CRM, tu contabilidad, tu email, tu WhatsApp y tu hoja de cálculo. Lo que hoy haces a mano, automatizado.',
 		stack: ['Zapier', 'n8n', 'APIs'],
 	},
 	{
@@ -1163,37 +1163,37 @@ export const process: ProcessStep[] = [
 	{
 		number: '01',
 		title: 'Descubrimiento',
-		summary: 'Me cuentas tu negocio y qué necesitas. Sin compromiso ni jerga.',
+		summary: 'Nos cuentas tu negocio y qué necesitas. Sin compromiso ni jerga.',
 		description:
-			'Hablamos sobre tu negocio, tu público y tus objetivos. Sin compromiso, sin jargon. Entiendo qué necesitas antes de proponer nada.',
+			'Hablamos sobre tu negocio, tu público y tus objetivos. Sin compromiso, sin jargon. Entendemos qué necesitas antes de proponer nada.',
 	},
 	{
 		number: '02',
 		title: 'Estrategia',
-		summary: 'Te presento un plan claro, con plazos y presupuesto.',
+		summary: 'Te presentamos un plan claro, con plazos y presupuesto.',
 		description:
-			'Defino arquitectura, contenido y propuesta visual. Te presento un plan claro con plazos, presupuesto y entregables concretos.',
+			'Definimos arquitectura, contenido y propuesta visual. Te presentamos un plan claro con plazos, presupuesto y entregables concretos.',
 	},
 	{
 		number: '03',
 		title: 'Diseño & Desarrollo',
 		summary: 'Ves avances reales cada semana, no solo al final.',
 		description:
-			'Iteramos sobre el diseño y construyo con código a medida. Ves avances reales cada semana, no solo al final.',
+			'Iteramos sobre el diseño y construimos con código a medida. Ves avances reales cada semana, no solo al final.',
 	},
 	{
 		number: '04',
 		title: 'Lanzamiento',
-		summary: 'Lo publico, lo optimizo y lo posiciono en Google.',
+		summary: 'La publicamos, la optimizamos y la posicionamos en Google.',
 		description:
-			'Pongo la web en producción, optimizo rendimiento, posiciono en Google y te entrego todo listo para funcionar.',
+			'Ponemos la web en producción, optimizamos el rendimiento, la posicionamos en Google y te entregamos todo listo para funcionar.',
 	},
 	{
 		number: '05',
 		title: 'Crecimiento',
 		summary: 'Mantenimiento, mejoras y nuevas funciones cuando las necesites.',
 		description:
-			'Te acompaño después del lanzamiento con mantenimiento, mejoras y nuevas funcionalidades según tu negocio crece.',
+			'Te acompañamos después del lanzamiento con mantenimiento, mejoras y nuevas funcionalidades según tu negocio crece.',
 	},
 ];
 

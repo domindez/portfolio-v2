@@ -10,7 +10,7 @@ const perks = [
 		<div class='contact__grid'>
 			<div class='contact__left' data-reveal>
 				<h2 class='contact__title' id='contact-title'>
-					Cuéntame qué tienes <em>en mente</em>
+					Cuéntanos qué tienes <em>en mente</em>
 				</h2>
 				<ul class='contact__perks'>
 					{
@@ -61,7 +61,7 @@ const perks = [
 
 				<label class='contact__field contact__field--full'>
 					<span>Mensaje</span>
-					<textarea name='message' rows='4' placeholder='¿Qué necesitas? Con dos líneas me vale' required></textarea>
+					<textarea name='message' rows='4' placeholder='¿Qué necesitas? Con dos líneas nos vale' required></textarea>
 				</label>
 
 				<button type='submit' class='btn magnetic' data-magnetic='0.3'>
@@ -82,7 +82,7 @@ const perks = [
 				</button>
 
 				<p class='contact__note' data-contact-note>
-					Te respondo en menos de 24 horas.
+					Te respondemos en menos de 24 horas.
 				</p>
 			</form>
 		</div>
@@ -332,7 +332,7 @@ const perks = [
 			try {
 				await emailjs.send(SERVICE_ID, TEMPLATE_ID, params);
 
-				setNote('¡Mensaje enviado! Te respondo en menos de 24 horas.', 'is-success');
+				setNote('¡Mensaje enviado! Te respondemos en menos de 24 horas.', 'is-success');
 				form.reset();
 
 				if (typeof window !== 'undefined' && (window as any).dataLayer) {
@@ -340,7 +340,7 @@ const perks = [
 				}
 			} catch (err) {
 				console.error('EmailJS error:', err);
-				setNote('No se pudo enviar. Escríbeme a hola@domindez.com.', 'is-error');
+				setNote('No se pudo enviar. Escríbenos a hola@domindez.com.', 'is-error');
 			} finally {
 				submitBtn.disabled = false;
 				submitBtn.style.opacity = '';
